@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748",
-      "source": {
-        "revision": "54da5be8fa22808710c082990f08f9972edb5614",
-        "path": "README.md",
-        "sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca"
-        ],
-        "locator": "Section Five, Conjecture Four, third displayed line. Section One gives the partition and polynomial definitions.",
-        "prior_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the conjecture and reported numerical evidence in the first version of their preprint."
-      },
       "reading": {
         "en": {
           "statement": "For all integers $j>2$ and $n>0$, the elementary symmetric partition sum $e_j p(n)$ satisfies\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
@@ -37,7 +23,45 @@
           "title": "高阶初等对称分拆和的对数凹性",
           "value": "该形式化命题明确了对所有整数分拆的初等对称多项式取值求和，并保留了对数凹性不等式中次数与分拆大小的原有范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+        "correspondence": {
+          "conclusion": "Lean places the product at the preceding and following sizes on the left of weak less than or equal. The square of the whole center value is on the right. This is the original weak greater than or equal comparison.",
+          "correspondence": "The two descriptions sum the same position products over the same partitions at each adjacent size and at the center. The Lean order places the smaller side of the comparison first.",
+          "definitions": "Section One defines integer partitions and elementary symmetric evaluations by increasing positions. Section Two point One specializes the sum to the set of all positive part sizes.",
+          "hypotheses": "The target requires the degree to be strictly greater than two and the center size to be strictly greater than zero. There is no further threshold on size and no condition linking size and degree.",
+          "reviewer": "site-review-MElMx9P5rdNhwFUM7lHNjnPQw5l40hGD25gfD1_W8e8",
+          "scope": "The target covers the third displayed line for every degree greater than two. The two earlier lines have fixed degrees and their own thresholds. Conjecture Five compares normalized sequences.",
+          "source_statement": "Section Five of the first arXiv version states this as the third displayed line of Conjecture Four. Its introductory paragraph reports numerical motivation for the higher degrees."
+        },
+        "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+        "domains": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+        "evidence": {
+          "audit_sha256": "c4c2cd1ee3b022e0a6a280379e2d3d745986200b73bed3e0d7a8883cf3340ddc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9f36f7b8d0dafa6f05a1fa19b369523b304672a5b9c6896d40c4fc7ecd3d9de"
+        },
+        "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+        "preparer": "site-publication-54da5be8fa22808710c082990f08f9972edb5614",
+        "reviewer": "site-review-MElMx9P5rdNhwFUM7lHNjnPQw5l40hGD25gfD1_W8e8",
+        "source_sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
+        "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca"
+        ],
+        "locator": "Section Five, Conjecture Four, third displayed line. Section One gives the partition and polynomial definitions.",
+        "path": "README.md",
+        "prior_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the conjecture and reported numerical evidence in the first version of their preprint.",
+        "revision": "54da5be8fa22808710c082990f08f9972edb5614",
+        "sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb"
+      },
+      "state": "ready",
+      "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748"
     }
   }
 }

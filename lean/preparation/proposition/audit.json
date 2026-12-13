@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+      "clause": "partitions",
+      "conclusion": "The bounded tuples and filters produce precisely the finite set used for each of the three partition sums in the conjecture, including the partition of zero.",
+      "definitions": "Every positive part and the length are bounded by the partition size. Padding a partition with trailing zeros therefore gives a bounded tuple. Removing zeros and checking the sum and weak decrease gives exactly the desired partitions, with duplicate lists collapsed by the finite image.",
+      "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+      "hypotheses": "The partition universe consists of weakly decreasing lists of positive parts with total equal to the requested size. The outer conjecture restricts the degree to exceed two and the center size to be positive.",
+      "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+      "quantifiers": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+      "scope_and_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the third displayed line as part of Conjecture Four in the first preprint version. Section Five gives numerical motivation. The formal target corresponds to their independently stated higher-degree clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+      "clause": "degree-evaluation",
+      "conclusion": "The resulting value is the degree evaluation of the elementary symmetric polynomial at the parts, including the zero value when the list is too short.",
+      "definitions": "A subset of exactly the required number of list positions corresponds to a unique increasing tuple of indices. The product uses the values at those positions. Equal part values at different positions are counted with the multiplicities specified by the polynomial.",
+      "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+      "hypotheses": "Part positions range over the actual list length. A degree above that length yields an empty position family. The equality case is included by choosing all positions.",
+      "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+      "quantifiers": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+      "scope_and_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the third displayed line as part of Conjecture Four in the first preprint version. Section Five gives numerical motivation. The formal target corresponds to their independently stated higher-degree clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+      "clause": "partition-sum",
+      "conclusion": "The function returns the unrestricted sum of those evaluations. Its value is the quantity compared at the center, its predecessor and its successor.",
+      "definitions": "The finite sum ranges over each unrestricted partition of the given size exactly once and adds its elementary symmetric evaluation. Section Two point One identifies the source notation by allowing all positive integers as parts.",
+      "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+      "hypotheses": "All list lengths and all positive part values compatible with the requested size are eligible. The degree and the requested size are inputs to the sum.",
+      "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+      "quantifiers": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+      "scope_and_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the third displayed line as part of Conjecture Four in the first preprint version. Section Five gives numerical motivation. The formal target corresponds to their independently stated higher-degree clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+      "clause": "log-concavity",
+      "conclusion": "Lean places the product at the preceding and following sizes on the left of weak less than or equal. The square of the whole center value is on the right. This is the original weak greater than or equal comparison.",
+      "definitions": "The named finite sums implement the unrestricted evaluations at the preceding, center and following sizes. The same degree is used in all three evaluations. The definitions include zero contributions from partitions shorter than the degree.",
+      "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+      "hypotheses": "The target requires the degree to be strictly greater than two and the center size to be strictly greater than zero. There is no further threshold on size and no condition linking size and degree.",
+      "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+      "quantifiers": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+      "scope_and_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the third displayed line as part of Conjecture Four in the first preprint version. Section Five gives numerical motivation. The formal target corresponds to their independently stated higher-degree clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9f36f7b8d0dafa6f05a1fa19b369523b304672a5b9c6896d40c4fc7ecd3d9de",
+  "repository": "lean4human/L4H-20261213-195826-AADE-HigherElementarySymmetricPartitionSumsAreLogConcave",
+  "reviewer_operation": "site-review-MElMx9P5rdNhwFUM7lHNjnPQw5l40hGD25gfD1_W8e8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One gives the meaning of an integer partition and its elementary symmetric evaluation. Section Two point One specifies the unrestricted sum. The third line of Conjecture Four supplies both strict bounds, both adjacent indices and the weak comparison with the square. The frozen manuscript and target retain each of these ingredients.",
+  "source_digest": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
+  "target_id": "proposition"
+}

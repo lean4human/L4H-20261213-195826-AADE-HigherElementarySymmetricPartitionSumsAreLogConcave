@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $m$, let $\\mathcal P(m)$ be the set of integer partitions of $m$. A partition $\\lambda=(\\lambda_1,\\dots,\\lambda_\\ell)$ is a weakly decreasing list of positive integers whose sum is $m$. The empty list is the unique partition of $0$.",
+      "id": "partitions",
+      "lean_fragment": "private def ballantinePartitions (n : ℕ) : Finset (List ℕ) :=\n  let tuples : Finset (Fin n → Fin (n + 1)) := Finset.univ\n  let positiveLists := tuples.image fun tuple =>\n    (List.ofFn fun i => (tuple i).val).filter fun part => decide (0 < part)\n  positiveLists.filter fun parts =>\n    parts.sum = n ∧ parts.Pairwise (fun a b => b ≤ a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j\\le\\ell$, define\n\n$$e_j(\\lambda)=\\sum_{1\\le i_1<\\dots<i_j\\le\\ell}\\lambda_{i_1}\\cdots\\lambda_{i_j}.$$\n\nFor $j>\\ell$, set $e_j(\\lambda)=0$.",
+      "id": "degree-evaluation",
+      "lean_fragment": "private def ballantineElementarySymmetric (j : ℕ) (parts : List ℕ) : ℕ :=\n  let positions : Finset (Fin parts.length) := Finset.univ\n  (positions.powersetCard j).sum fun indices => indices.prod parts.get",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sum over partitions of every length.\n\n$$e_j p(m)=\\sum_{\\lambda\\in\\mathcal P(m)} e_j(\\lambda).$$",
+      "id": "partition-sum",
+      "lean_fragment": "private def ballantineElementaryPartitionSum (j n : ℕ) : ℕ :=\n  (ballantinePartitions n).sum (ballantineElementarySymmetric j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all integers $j>2$ and $n>0$, the elementary symmetric partition sum $e_j p(n)$ satisfies\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
+      "id": "log-concavity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ j n : ℕ, 2 < j → 0 < n →\n    ballantineElementaryPartitionSum j (n - 1) *\n        ballantineElementaryPartitionSum j (n + 1) ≤\n      ballantineElementaryPartitionSum j n ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54da5be8fa22808710c082990f08f9972edb5614",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies how to evaluate the polynomial on each partition, sums over all partitions of each size, and asks whether the square of the center sum is at least the product of its neighbors for the full stated range.",
+      "credit": "Cristina Ballantine, George Beck and Mircea Merca stated this higher degree clause and reported numerical evidence in Section Five of the first version of their preprint.",
+      "motivation": "Numerical evidence suggests that for each degree greater than two the unrestricted elementary symmetric partition sums are log concave at every positive size. Log concavity compares the square of the center sum with the product of the two neighboring sums.",
+      "statement": "For all integers $j>2$ and $n>0$, the elementary symmetric partition sum $e_j p(n)$ satisfies\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
+      "title": "Log-concavity of higher elementary symmetric partition sums"
+    },
+    "zh": {
+      "contribution": "形式化说明如何在每个分拆的部件上计算初等对称多项式，并按分拆大小对取值求和。命题要求在原文指定的完整范围内，中心项的平方大于或等于相邻两项的乘积。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克和米尔恰·梅尔恰在预印本第一版第五节提出了这一高阶情形，并报告了数值证据。",
+      "motivation": "论文中的数值结果提示，对每个大于二的次数，在每个正的分拆大小处，对全部分拆求得的初等对称和可能满足对数凹性。对数凹性比较中心项的平方与相邻两项的乘积。",
+      "statement": "对任意整数 $j>2$ 和 $n>0$，初等对称分拆和 $e_j p(n)$ 满足\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
+      "title": "高阶初等对称分拆和的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-195826-AADE-HigherElementarySymmetricPartitionSumsAreLogConcave",
+  "review_scope": {
+    "boundary_cases": "At center size one the predecessor is zero and its sole partition is the empty list. A size smaller than the degree has only partitions with too few positions, giving a zero sum. At length equal to the degree exactly one subset of positions contributes.",
+    "correspondence": {
+      "conclusion": "Lean places the product at the preceding and following sizes on the left of weak less than or equal. The square of the whole center value is on the right. This is the original weak greater than or equal comparison.",
+      "correspondence": "The two descriptions sum the same position products over the same partitions at each adjacent size and at the center. The Lean order places the smaller side of the comparison first.",
+      "definitions": "Section One defines integer partitions and elementary symmetric evaluations by increasing positions. Section Two point One specializes the sum to the set of all positive part sizes.",
+      "hypotheses": "The target requires the degree to be strictly greater than two and the center size to be strictly greater than zero. There is no further threshold on size and no condition linking size and degree.",
+      "reviewer": "site-review-MElMx9P5rdNhwFUM7lHNjnPQw5l40hGD25gfD1_W8e8",
+      "scope": "The target covers the third displayed line for every degree greater than two. The two earlier lines have fixed degrees and their own thresholds. Conjecture Five compares normalized sequences.",
+      "source_statement": "Section Five of the first arXiv version states this as the third displayed line of Conjecture Four. Its introductory paragraph reports numerical motivation for the higher degrees."
+    },
+    "dependencies": "The file imports Mathlib. The three local definitions use finite enumeration, list indexing and ordinary natural number arithmetic. The target has no assumptions about a previous theorem, partition side conditions or a proof declaration.",
+    "domains": "Both quantified variables range over natural numbers. The strict bounds select precisely the positive integer sizes and the integer degrees greater than two in the third displayed line. All evaluations are sums and products of natural numbers.",
+    "nonvacuity": "Degree three and size four satisfy both strict bounds. The partitions into ones at sizes three, four and five each contribute a positive summand, so all three quantities in the comparison can be positive.",
+    "preparer": "site-publication-54da5be8fa22808710c082990f08f9972edb5614",
+    "reviewer": "site-review-MElMx9P5rdNhwFUM7lHNjnPQw5l40hGD25gfD1_W8e8",
+    "source_sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
+    "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca"
+    ],
+    "locator": "Section Five, Conjecture Four, third displayed line. Section One gives the partition and polynomial definitions.",
+    "path": "README.md",
+    "prior_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the conjecture and reported numerical evidence in the first version of their preprint.",
+    "revision": "54da5be8fa22808710c082990f08f9972edb5614",
+    "sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb"
+  },
+  "source_digest": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
+  "sources": {
+    "README.md": {
+      "sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The positive, weakly decreasing lists of parts with sum `n`.\nEach part is at most `n` and each list has length at most `n`, so it\ncan be obtained from a tuple of length `n` by dropping zero entries. -/\nprivate def ballantinePartitions (n : ℕ) : Finset (List ℕ) :=\n  let tuples : Finset (Fin n → Fin (n + 1)) := Finset.univ\n  let positiveLists := tuples.image fun tuple =>\n    (List.ofFn fun i => (tuple i).val).filter fun part => decide (0 < part)\n  positiveLists.filter fun parts =>\n    parts.sum = n ∧ parts.Pairwise (fun a b => b ≤ a)\n\n/-- The degree-`j` elementary symmetric polynomial evaluated at the parts.\nIndex subsets count repeated parts according to their distinct positions. -/\nprivate def ballantineElementarySymmetric (j : ℕ) (parts : List ℕ) : ℕ :=\n  let positions : Finset (Fin parts.length) := Finset.univ\n  (positions.powersetCard j).sum fun indices => indices.prod parts.get\n\n/-- The sum of the degree-`j` evaluations over all partitions of `n`. -/\nprivate def ballantineElementaryPartitionSum (j n : ℕ) : ℕ :=\n  (ballantinePartitions n).sum (ballantineElementarySymmetric j)\n\n/-- Ballantine, Beck and Merca, arXiv version one, Conjecture Four, third line. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j n : ℕ, 2 < j → 0 < n →\n    ballantineElementaryPartitionSum j (n - 1) *\n        ballantineElementaryPartitionSum j (n + 1) ≤\n      ballantineElementaryPartitionSum j n ^ 2\n",
+    "state": "preparing",
+    "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748"
+  },
+  "target_id": "proposition"
+}

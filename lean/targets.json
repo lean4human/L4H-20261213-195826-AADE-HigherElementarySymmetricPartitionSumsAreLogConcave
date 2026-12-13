@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-195826-AADE-HigherElementarySymmetricPartitionSumsAreLogConcave",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c5cdef99bce9ed1607018ec88f9684a8bdda12ecbb2164ca9b4f830d9bc11748",
+      "source": {
+        "revision": "54da5be8fa22808710c082990f08f9972edb5614",
+        "path": "README.md",
+        "sha256": "987d8f32c352560cf1058e3b588041487896a6751a7385c18e669dce79ff60eb",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca"
+        ],
+        "locator": "Section Five, Conjecture Four, third displayed line. Section One gives the partition and polynomial definitions.",
+        "prior_credit": "Cristina Ballantine, George Beck and Mircea Merca stated the conjecture and reported numerical evidence in the first version of their preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "For all integers $j>2$ and $n>0$, the elementary symmetric partition sum $e_j p(n)$ satisfies\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
+          "title": "Log-concavity of higher elementary symmetric partition sums",
+          "value": "The formal statement fixes the unrestricted sum of elementary symmetric evaluations over integer partitions and the exact range of degrees and partition sizes for the log-concavity inequality."
+        },
+        "zh": {
+          "statement": "对任意整数 $j>2$ 和 $n>0$，初等对称分拆和 $e_j p(n)$ 满足\n\n$$\\bigl(e_j p(n)\\bigr)^2 \\ge e_j p(n-1)\\,e_j p(n+1).$$",
+          "title": "高阶初等对称分拆和的对数凹性",
+          "value": "该形式化命题明确了对所有整数分拆的初等对称多项式取值求和，并保留了对数凹性不等式中次数与分拆大小的原有范围。"
+        }
+      }
+    }
+  }
 }
